@@ -50,6 +50,7 @@ namespace NGarden.Scenario.Player
         
         private void Awake()
         {
+            //Salva os componentes do personagens, para futuro acesso por outras classes.
             TryGetComponent(out rigidbody2D);
             TryGetComponent(out boxCollider2D);
             TryGetComponent(out animator);
