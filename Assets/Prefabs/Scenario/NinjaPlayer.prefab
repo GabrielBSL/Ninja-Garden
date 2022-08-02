@@ -182,19 +182,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   actionTimeLimit: 1
-  horizontalSpeed: 8
+  maxHorizontalSpeed: 10
+  accelerationSpeed: 7
+  deaccelerationSpeed: 15
   jumpVelocity: 8
   minHoldTime: 0.05
   maxHoldTime: 0.25
   gravityForce: 3
   gravityForceOnFalling: 5
   airJumps: 1
+  dashTime: 0.15
+  dashVelocity: 20
+  dashDelay: 0.75
+  wallClimbMaxVelocity: 5
+  wallClimbJumpHorizontalForce: 20
+  wallClimbJumpVerticalForce: 15
   distanceFromFoot: 0.1
+  distanceFromFace: 0.1
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  dashWaitingTime: 0.2
   noGroundJumpTime: 0.15
-  reachingGroundJumpTime: 0.15
+  reachingGroundJumpTime: 0.3
 --- !u!114 &2871241783870066444
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -63,27 +63,35 @@ namespace NGarden.Scenario.Player
             //Cria a classe de PlayerInputs que registrará os inputs do jogador e informará em forma de chamadas de eventos.
             playerInputs = new PlayerInputs();
 
-            playerInputs.Player.Horizontal.performed += ctx => NotifyHorizontalInput(ctx.ReadValue<float>());
-            playerInputs.Player.Horizontal.canceled += _ => NotifyHorizontalInput(0);
+            playerInputs.Player.Horizontal.performed += ctx => NotifyHorizontalInput(ctx.ReadValue<Vector2>());
+            playerInputs.Player.Horizontal.canceled += _ => NotifyHorizontalInput(Vector2.zero);
 
             playerInputs.Player.Jump.performed += _ => NotifyJumpInput(true);
             playerInputs.Player.Jump.canceled += _ => NotifyJumpInput(false);
+            
+            playerInputs.Player.Dash.performed += _ => NotifyDashInput(true);
         }
 
         private void OnEnable() => playerInputs.Enable();
         private void OnDisable() => playerInputs.Disable();
 
 
-        private void NotifyHorizontalInput(float horizontalDirection)
+        private void NotifyHorizontalInput(Vector2 direction)
         {
             //Passa a informação da direção horizontal para o componente de movimentação
-            playerMovement.ReceiveHorizontalInput(horizontalDirection);
+            playerMovement.ReceiveDirectionalInput(direction);
         }
 
         private void NotifyJumpInput(bool callbackContext)
         {
             //Passa a informação do pulo para o componente de movimentação
-            playerMovement.ReceiveVerticalInput(callbackContext);
+            playerMovement.ReceiveJumpInput(callbackContext);
+        }
+        
+        private void NotifyDashInput(bool callbackContext)
+        {
+            //Passa a informação do dash para o componente de movimentação
+            playerMovement.ReceiveDashInput();
         }
 
     }
