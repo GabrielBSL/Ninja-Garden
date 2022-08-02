@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -24,6 +22,8 @@ namespace NGarden.Interface
 
         [SerializeField] private MovableObject[] gameObjctsToMove;
 
+        public bool MoveElements { get; set; } = false;
+
         private void Awake()
         {
             for (int i = 0; i < gameObjctsToMove.Length; i++)
@@ -38,6 +38,11 @@ namespace NGarden.Interface
         // Update is called once per frame
         void Update()
         {
+            if (!MoveElements)
+            {
+                return;
+            }
+
             Vector2 mousePosition = Mouse.current.position.ReadValue();
 
             float xFactor = mousePosition.x / Screen.width;
