@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &509793042
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 509793043}
+  m_Layer: 0
+  m_Name: AttackHitBox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &509793043
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509793042}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.451, y: -0.111, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2871241783870066441}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2871241783870066452
 GameObject:
   m_ObjectHideFlags: 0
@@ -16,9 +47,11 @@ GameObject:
   - component: {fileID: 2871241783870066447}
   - component: {fileID: 2871241783870066446}
   - component: {fileID: 2871241783870066444}
-  m_Layer: 0
+  - component: {fileID: 5397929359019935551}
+  - component: {fileID: 7465063064844687469}
+  m_Layer: 7
   m_Name: NinjaPlayer
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -34,7 +67,8 @@ Transform:
   m_LocalPosition: {x: -5.7, y: -0.74, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 509793043}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -185,6 +219,7 @@ MonoBehaviour:
   maxHorizontalSpeed: 10
   accelerationSpeed: 7
   deaccelerationSpeed: 15
+  maxFallingVelocity: 12
   jumpVelocity: 8
   minHoldTime: 0.05
   maxHoldTime: 0.25
@@ -196,9 +231,9 @@ MonoBehaviour:
   dashDelay: 0.75
   wallClimbMaxVelocity: 5
   wallClimbJumpHorizontalForce: 20
-  wallClimbJumpVerticalForce: 15
-  distanceFromFoot: 0.1
-  distanceFromFace: 0.1
+  wallClimbJumpHorizontalDuration: 0
+  distanceFromFoot: 0.4
+  distanceFromFace: -0.08
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -217,3 +252,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd3f8a6c05441d4d97ca2a821280d11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  deathParticleEffect: {fileID: 4517691573892279468, guid: b7bc4458cfd5e124ca83282d6b886fef, type: 3}
+  blinkFrequence: 0.1
+  ghostReference: {fileID: 4110290114933503824, guid: d10f7150f473df841b7e1de6d621c277, type: 3}
+  spawnFrequence: 0.02
+  ghostDuration: 0.1
+  ghostsInitialAmount: 5
+--- !u!114 &5397929359019935551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2871241783870066452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2620a2636af41a44ca7e31ccab1befd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackDamage: 5
+  hitBoxTransform: {fileID: 509793043}
+  boxSize: {x: 1, y: 0.4}
+  enemyLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &7465063064844687469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2871241783870066452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 715e468a2aaf04843935112525990f23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 100
+  hurtLockStateTime: 0.5
+  invunerabilityTime: 2

@@ -11,8 +11,8 @@ TagManager:
   - Ground
   - Water
   - UI
-  - 
-  - 
+  - Enemy
+  - Player
   - 
   - 
   - 
@@ -43,4 +43,7 @@ TagManager:
     locked: 0
   - name: Composition
     uniqueID: 1893281257
+    locked: 0
+  - name: Effect
+    uniqueID: 2636309453
     locked: 0
