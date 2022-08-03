@@ -1,18 +1,26 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 namespace NGarden.Scenario.Player
 {
     [RequireComponent(typeof(PlayerAnimation))]
     [RequireComponent(typeof(PlayerMovement))]
+    [RequireComponent(typeof(PlayerAttack))]
+    [RequireComponent(typeof(PlayerHealth))]
     public class PlayerController : MonoBehaviour
     {
         private PlayerInputs playerInputs;
+
+        private bool lockInputs;
 
         private Rigidbody2D rigidbody2D;
         private BoxCollider2D boxCollider2D;
         private Animator animator;
         private PlayerMovement playerMovement;
         private PlayerAnimation playerAnimation;
+        private PlayerAttack playerAttack;
+        private PlayerHealth playerHealth;
 
         #region GetSetFunctions
 
@@ -46,8 +54,22 @@ namespace NGarden.Scenario.Player
             private set => playerAnimation = value;
         }
 
+        public PlayerAttack PlayerAttack
+        {
+            get => playerAttack;
+            private set => playerAttack = value;
+        }
+
+        public PlayerHealth PlayerHealth
+        {
+            get => playerHealth;
+            private set => playerHealth = value;
+        }
+
         #endregion
-        
+
+        private Vector2 movementBuffer;
+
         private void Awake()
         {
             //Salva os componentes do personagens, para futuro acesso por outras classes.
@@ -59,40 +81,118 @@ namespace NGarden.Scenario.Player
             playerMovement.controller = this;
             TryGetComponent(out playerAnimation);
             playerAnimation.controller = this;
+            TryGetComponent(out playerAttack);
+            playerAttack.controller = this;
+            TryGetComponent(out playerHealth);
+            playerHealth.controller = this;
 
             //Cria a classe de PlayerInputs que registrará os inputs do jogador e informará em forma de chamadas de eventos.
             playerInputs = new PlayerInputs();
 
-            playerInputs.Player.Horizontal.performed += ctx => NotifyHorizontalInput(ctx.ReadValue<Vector2>());
-            playerInputs.Player.Horizontal.canceled += _ => NotifyHorizontalInput(Vector2.zero);
+            playerInputs.Player.Horizontal.performed += ctx => BufferMovementInput(ctx.ReadValue<Vector2>());
+            playerInputs.Player.Horizontal.canceled += _ => BufferMovementInput(Vector2.zero);
 
-            playerInputs.Player.Jump.performed += _ => NotifyJumpInput(true);
-            playerInputs.Player.Jump.canceled += _ => NotifyJumpInput(false);
+            playerInputs.Player.Jump.performed += _ => ReceiveInput(NotifyJumpInput(true));
+            playerInputs.Player.Jump.canceled += _ => ReceiveInput(NotifyJumpInput(false));
             
-            playerInputs.Player.Dash.performed += _ => NotifyDashInput(true);
+            playerInputs.Player.Dash.performed += _ => ReceiveInput(NotifyDashInput(true));
+            playerInputs.Player.Attack.performed += _ => ReceiveInput(NotifyAttackInput(true));
         }
 
         private void OnEnable() => playerInputs.Enable();
         private void OnDisable() => playerInputs.Disable();
 
+        private void BufferMovementInput(Vector2 direction)
+        {
+            movementBuffer = direction;
+        }
 
-        private void NotifyHorizontalInput(Vector2 direction)
+        private void Update()
+        {
+            ReceiveInput(NotifyHorizontalInput(movementBuffer));
+        }
+
+        private void ReceiveInput(IEnumerator inputAction)
+        {
+            if (lockInputs)
+            {
+                return;
+            }
+            StartCoroutine(inputAction);
+        }
+
+        private IEnumerator NotifyHorizontalInput(Vector2 direction)
         {
             //Passa a informação da direção horizontal para o componente de movimentação
             playerMovement.ReceiveDirectionalInput(direction);
+            yield break;
         }
 
-        private void NotifyJumpInput(bool callbackContext)
+        private IEnumerator NotifyJumpInput(bool callbackContext)
         {
             //Passa a informação do pulo para o componente de movimentação
             playerMovement.ReceiveJumpInput(callbackContext);
+            yield break;
         }
         
-        private void NotifyDashInput(bool callbackContext)
+        private IEnumerator NotifyDashInput(bool callbackContext)
         {
             //Passa a informação do dash para o componente de movimentação
             playerMovement.ReceiveDashInput();
+            yield break;
         }
 
+        private IEnumerator NotifyAttackInput(bool callbackContext)
+        {
+            //Reseta e trava a movimentação do jogador para dar lugar ao evento de ataque
+            LockPlayer();
+            playerAnimation.PlayIndependAnimation("Ninja_Attack");
+            yield break;
+        }
+
+        public void InterpretHealthLost(bool isDead, float lockStateTime, float blinkingStateTime)
+        {
+            playerAnimation.PlayIndependAnimation("Ninja_Hurt");
+            playerAnimation.StartBlinkSprite(blinkingStateTime);
+
+            if (isDead)
+            {
+                StartCoroutine(StartDeathSequence(lockStateTime));
+                return;
+            }
+            StartCoroutine(SetLockUnlockStateOverTime(lockStateTime));
+        }
+
+        private IEnumerator SetLockUnlockStateOverTime(float duration)
+        {
+            LockPlayer();
+            yield return new WaitForSeconds(duration);
+            UnlockPlayer();
+        }
+
+        private IEnumerator StartDeathSequence(float duration)
+        {
+            LockPlayer();
+            yield return new WaitForSeconds(duration);
+            playerAnimation.InstantiateDeathParticleEffect();
+            gameObject.SetActive(false);
+        }
+
+        private void LockPlayer()
+        {
+            lockInputs = true;
+            playerMovement.Lock = true;
+            rigidbody2D.velocity = Vector2.zero;
+            playerMovement.ClearActions();
+            rigidbody2D.isKinematic = true;
+        }
+
+        //Animation Call
+        private void UnlockPlayer()
+        {
+            playerMovement.Lock = false;
+            lockInputs = false;
+            rigidbody2D.isKinematic = false;
+        }
     }
 }

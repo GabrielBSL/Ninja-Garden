@@ -18,6 +18,7 @@ namespace NGarden.Scenario.Player
         [SerializeField] private float maxHorizontalSpeed;
         [SerializeField] private float accelerationSpeed;
         [SerializeField] private float deaccelerationSpeed;
+        [SerializeField] private float maxFallingVelocity;
         
         [Header("Jump")]
         [SerializeField] private float jumpVelocity;
@@ -76,6 +77,8 @@ namespace NGarden.Scenario.Player
         private List<IEnumerator> actionList = new List<IEnumerator>();
         private Dictionary<IEnumerator, List<ConditionContext>> actionConditions = new Dictionary<IEnumerator, List<ConditionContext>>();
 
+        public bool Lock { get; set; }
+
         private void Awake()
         {
             onCanWalk.condition = true;
@@ -83,6 +86,11 @@ namespace NGarden.Scenario.Player
 
         private void Update()
         {
+            if (Lock)
+            {
+                return;
+            }
+
             //Checa a lista de ações a cada update, vendo se tem alguma ação a ser realizada.
             foreach (var action in actionList.ToList())
             {
@@ -110,10 +118,15 @@ namespace NGarden.Scenario.Player
 
         private void FixedUpdate()
         {
+            if (Lock)
+            {
+                return;
+            }
+
             CheckForGround();
             CheckForWalls();
             SetDesiredVelocity();
-            SetGravityByVerticalVelocity();
+            SetGravityInfluenceOnPlayer();
         }
         
         //---------
@@ -238,7 +251,7 @@ namespace NGarden.Scenario.Player
             controller.Rigidbody2D.AddForce(Vector2.right * (accelerationRate * speedDifference));
         }
 
-        private void SetGravityByVerticalVelocity()
+        private void SetGravityInfluenceOnPlayer()
         {
             //Caso o jogador esteja em wall climb, a gravidade dele é setada para 0
             if (onWallClimb.condition)
@@ -250,6 +263,9 @@ namespace NGarden.Scenario.Player
             //Verifica a velocidade horizontal do personagem, alterando seu valor dependendo se ele está caindo ou não
             controller.Rigidbody2D.gravityScale = controller.Rigidbody2D.velocity.y > 0 ? gravityForce :
                 gravityForceOnFalling;
+
+            //Controla a velocidade de queda do jogador para que ele não passe do limite estabelecido
+            controller.Rigidbody2D.velocity = new Vector2(controller.Rigidbody2D.velocity.x, MathF.Max(controller.Rigidbody2D.velocity.y, -maxFallingVelocity));
         }
         
         //---------
@@ -413,6 +429,7 @@ namespace NGarden.Scenario.Player
         private IEnumerator Dash()
         {
             StartCoroutine(SetOnDashDelay(dashTime + dashWaitingTime));
+            controller.PlayerAnimation.StartDashEffect(dashTime);
 
             //Seta a direção do dash
             onDash.condition = true;
@@ -454,6 +471,22 @@ namespace NGarden.Scenario.Player
             //Limpa todas as ações da lista e as ações ocorrendo atualmente
             actionList.Clear();
             StopAllCoroutines();
+            ResetValues();
+        }
+
+        private void ResetValues()
+        {
+            jumpHolded.condition = false;
+            onGround.condition = false;
+            onGoingOffGround.condition = false;
+            jumpHolded.condition = false;
+            onWallClimb.condition = false;
+            onDash.condition = false;
+            onDashDelay.condition = false;
+            onCanWalk.condition = true;
+
+            currentHorizontalDirection = 0;
+            currentVertialDirection = 0;
         }
     }
 }
