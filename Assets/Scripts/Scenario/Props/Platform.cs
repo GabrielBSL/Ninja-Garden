@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace NGarden.Scenario.Props
@@ -14,7 +12,7 @@ namespace NGarden.Scenario.Props
             }
            
             collision.collider.TryGetComponent(out Rigidbody2D playerRigidbody2D);
-            if (playerRigidbody2D.velocity.y > -.1f)
+            if (playerRigidbody2D.velocity.y > 0)
             {
                 return;
             }

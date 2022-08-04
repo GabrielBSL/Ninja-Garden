@@ -28,7 +28,7 @@ namespace NGarden.Scenario.Player
             invunerabilityTimer = Time.time + invunerabilityTime;
 
             currentHealth = Mathf.Max(currentHealth - damage, 0);
-            controller.InterpretHealthLost(currentHealth == 0, hurtLockStateTime, invunerabilityTime);
+            controller.InterpretHealthLost(currentHealth / health, hurtLockStateTime, invunerabilityTime);
         }
     }
 }

@@ -1,6 +1,5 @@
+using NGarden.Main;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace NGarden.Scenario.Enemies
@@ -9,7 +8,7 @@ namespace NGarden.Scenario.Enemies
     {
         [SerializeField] private int defeatPoints;
 
-        public event Action<int> onEnemyDefeated;
+        private event Action<int> onEnemyDefeated;
 
         private Rigidbody2D rigidbody2D;
         private Animator animator;
@@ -80,6 +79,15 @@ namespace NGarden.Scenario.Enemies
             enemyAnimation.controller = this;
         }
 
+        private void OnEnable()
+        {
+            onEnemyDefeated += GameController.Instance.EnemyDefeated;
+        }
+        private void OnDisable()
+        {
+            onEnemyDefeated -= GameController.Instance.EnemyDefeated;
+        }
+
         public void NotifyDamageReceived(bool isDead)
         {
             enemyAnimation.Blink();
@@ -113,6 +121,7 @@ namespace NGarden.Scenario.Enemies
         //AnimationCall
         public void DestroyEnemy()
         {
+            onEnemyDefeated?.Invoke(defeatPoints);
             Destroy(gameObject);
         }
     }

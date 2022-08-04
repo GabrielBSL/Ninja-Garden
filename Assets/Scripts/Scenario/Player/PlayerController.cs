@@ -1,3 +1,4 @@
+using NGarden.Main;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -10,6 +11,9 @@ namespace NGarden.Scenario.Player
     [RequireComponent(typeof(PlayerHealth))]
     public class PlayerController : MonoBehaviour
     {
+        private event Action<float> onPlayerHit;
+        private event Action<float> onPlayerDash;
+
         private PlayerInputs playerInputs;
 
         private bool lockInputs;
@@ -99,8 +103,23 @@ namespace NGarden.Scenario.Player
             playerInputs.Player.Attack.performed += _ => ReceiveInput(NotifyAttackInput(true));
         }
 
-        private void OnEnable() => playerInputs.Enable();
-        private void OnDisable() => playerInputs.Disable();
+        private void OnEnable()
+        {
+            playerInputs.Enable();
+
+            onPlayerHit += GameController.Instance.PlayerHitted;
+            onPlayerDash += GameController.Instance.ReceiveDashConfirmation;
+
+            GameController.Instance.onPauseResume += SetPlayerLock;
+        }
+        private void OnDisable()
+        {
+            playerInputs.Disable();
+            onPlayerHit -= GameController.Instance.PlayerHitted;
+            onPlayerDash -= GameController.Instance.ReceiveDashConfirmation;
+
+            GameController.Instance.onPauseResume -= SetPlayerLock;
+        }
 
         private void BufferMovementInput(Vector2 direction)
         {
@@ -150,12 +169,19 @@ namespace NGarden.Scenario.Player
             yield break;
         }
 
-        public void InterpretHealthLost(bool isDead, float lockStateTime, float blinkingStateTime)
+        public void ActivateDashEffect(float timeToRecharge, float timeToEffect)
         {
+            onPlayerDash?.Invoke(timeToRecharge);
+            playerAnimation.StartDashEffect(timeToEffect);
+        }
+
+        public void InterpretHealthLost(float healthRatio, float lockStateTime, float blinkingStateTime)
+        {
+            onPlayerHit?.Invoke(healthRatio);
             playerAnimation.PlayIndependAnimation("Ninja_Hurt");
             playerAnimation.StartBlinkSprite(blinkingStateTime);
 
-            if (isDead)
+            if (healthRatio == 0)
             {
                 StartCoroutine(StartDeathSequence(lockStateTime));
                 return;
@@ -193,6 +219,11 @@ namespace NGarden.Scenario.Player
             playerMovement.Lock = false;
             lockInputs = false;
             rigidbody2D.isKinematic = false;
+        }
+
+        public void SetPlayerLock(bool value)
+        {
+            lockInputs = value;
         }
     }
 }

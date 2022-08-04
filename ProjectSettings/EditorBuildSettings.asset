@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/TestScenes/TestMechanics.unity
-    guid: 2cda990e2423bbf4892e6590ba056729
+    path: Assets/Scenes/GameScenes/MainMenu.unity
+    guid: 03e111125a3e83e45bf55ae26750cabb
+  - enabled: 1
+    path: Assets/Scenes/TestScenes/TestStage.unity
+    guid: 432aed0f9c299cf42a44432510059554
+  - enabled: 1
+    path: Assets/Scenes/GameScenes/Victory.unity
+    guid: 7766e8d8008097c4dae0ff3256579c21
   m_configObjects: {}

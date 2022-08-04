@@ -32,6 +32,9 @@ namespace NGarden.Interface
         [Header("Scene Transition Animation")]
         [SerializeField] private SceneTransitionHandler sceneTransitionHelper;
 
+        [Header("Canvas")]
+        [SerializeField] private GameObject windowCanvas;
+
 
         private void Start()
         {
@@ -85,10 +88,32 @@ namespace NGarden.Interface
             StartCoroutine(GameplaySceneLoadSequence());
         }
 
+        public void ActivatePanel(UIElementEffector uIElement)
+        {
+            windowCanvas.SetActive(true);
+            StartCoroutine(uIElement.ActivatePanel());
+        }
+
+        public void DeactivatePanel(UIElementEffector uIElement)
+        {
+            StartCoroutine(WaitPanelAnimation(uIElement));
+        }
+
+        private IEnumerator WaitPanelAnimation(UIElementEffector uIElement)
+        {
+            yield return StartCoroutine(uIElement.DeactivatePanel());
+            windowCanvas.SetActive(false);
+        }
+
         private IEnumerator GameplaySceneLoadSequence()
         {
             yield return StartCoroutine(sceneTransitionHelper.SceneTransitionAnimation());
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        }
+
+        public void QuitGame()
+        {
+            Application.Quit();
         }
     }
 }

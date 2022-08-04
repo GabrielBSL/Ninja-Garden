@@ -106,9 +106,9 @@ namespace NGarden.Scenario.Player
             {
                 yield return null;
 
-                if (controller.Rigidbody2D.velocity.y != 0)
+                if (Mathf.Abs(controller.Rigidbody2D.velocity.y) > .1f)
                 {
-                    if (controller.Rigidbody2D.velocity.y > 0)
+                    if (controller.Rigidbody2D.velocity.y > .1f)
                     {
                         controller.Animator.Play("Ninja_Jump");
                         continue;
