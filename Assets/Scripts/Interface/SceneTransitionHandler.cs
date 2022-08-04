@@ -35,9 +35,10 @@ namespace NGarden.Interface
             transitionCircle.anchoredPosition = new Vector2(screenCenterToVertice, 0);
 
             transitionCircle.LeanMoveX(0, cirlceMovementDuration)
+                .setIgnoreTimeScale(true)
                 .setEaseOutCubic();
 
-            yield return new WaitForSeconds(cirlceMovementDuration + .1f);
+            yield return new WaitForSecondsRealtime(cirlceMovementDuration + .1f);
         }
     }
 }

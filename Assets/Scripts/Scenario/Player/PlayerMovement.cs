@@ -429,7 +429,7 @@ namespace NGarden.Scenario.Player
         private IEnumerator Dash()
         {
             StartCoroutine(SetOnDashDelay(dashTime + dashWaitingTime));
-            controller.PlayerAnimation.StartDashEffect(dashTime);
+            controller.ActivateDashEffect(dashTime + dashWaitingTime, dashTime);
 
             //Seta a direção do dash
             onDash.condition = true;

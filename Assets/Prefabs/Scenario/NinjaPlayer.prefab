@@ -231,9 +231,9 @@ MonoBehaviour:
   dashDelay: 0.75
   wallClimbMaxVelocity: 5
   wallClimbJumpHorizontalForce: 20
-  wallClimbJumpHorizontalDuration: 0
+  wallClimbJumpHorizontalDuration: 0.1
   distanceFromFoot: 0.4
-  distanceFromFace: -0.08
+  distanceFromFace: 0.1
   groundLayer:
     serializedVersion: 2
     m_Bits: 8

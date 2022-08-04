@@ -40,7 +40,7 @@ namespace NGarden.Scenario.Enemies
             origin = new Vector2(boxBounds.center.x + (boxBounds.extents.x * facingValue / 2), boxBounds.center.y - boxBounds.extents.y - .1f);
             size = new Vector2(boxBounds.extents.x / 2, .1f);
 
-            var groundDetected = DrawingRaycast2D.BoxCast(origin, size, Vector2.down, .1f, groundLayer, Color.green, Color.red).collider;
+            var groundDetected = DrawingRaycast2D.BoxCast(origin, size, Vector2.down, .1f, groundLayer, Color.red, Color.yellow).collider;
 
             if (!groundDetected)
             {
