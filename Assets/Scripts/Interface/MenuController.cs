@@ -1,3 +1,4 @@
+using NGarden.Main;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -35,6 +36,16 @@ namespace NGarden.Interface
         [Header("Canvas")]
         [SerializeField] private GameObject windowCanvas;
 
+
+        private void Awake()
+        {
+            var gameController = FindObjectOfType<GameController>();
+
+            if (gameController)
+            {
+                Destroy(gameController.gameObject);
+            }
+        }
 
         private void Start()
         {

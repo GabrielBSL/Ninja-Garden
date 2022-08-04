@@ -13,6 +13,7 @@ namespace NGarden.Scenario.Enemies
         private Rigidbody2D rigidbody2D;
         private Animator animator;
         private BoxCollider2D boxCollider2D;
+        private CircleCollider2D circleCollider2D;
         private EnemyAnimation enemyAnimation;
         private EnemyHealth enemyHealth;
         private EnemyAttack enemyAttack;
@@ -24,6 +25,11 @@ namespace NGarden.Scenario.Enemies
         {
             get => boxCollider2D;
             private set => boxCollider2D = value;
+        }
+        public CircleCollider2D CircleCollider2D
+        {
+            get => circleCollider2D;
+            private set => circleCollider2D = value;
         }
 
         public Rigidbody2D Rigidbody2D
@@ -95,6 +101,18 @@ namespace NGarden.Scenario.Enemies
 
             if (isDead)
             {
+                if (boxCollider2D)
+                {
+                    boxCollider2D.enabled = false;
+                }
+                if (circleCollider2D)
+                {
+                    circleCollider2D.enabled = false;
+                }
+                if (rigidbody2D)
+                {
+                    rigidbody2D.isKinematic = true;
+                }
                 enemyAnimation.PlayIndependentAnimation("Enemy_Death");
             }
             else

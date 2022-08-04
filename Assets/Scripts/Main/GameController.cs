@@ -118,7 +118,6 @@ namespace NGarden.Main
             }
             if (sceneContext == 2)
             {
-                SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
                 SceneManager.LoadScene(0);
             }
         }

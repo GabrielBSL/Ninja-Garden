@@ -14,8 +14,14 @@ namespace NGarden.Scenario.Props
 
         private int returningCondition = 1;
 
+        private bool running = false;
+        private Vector2 initialPosition;
+
         private void Awake()
         {
+            initialPosition = transform.position;
+            running = true;
+
             routePositions = new Vector2[routeDirection.Length + 1];
             routePositions[0] = transform.position;
 
@@ -48,7 +54,17 @@ namespace NGarden.Scenario.Props
 
         private void OnDrawGizmos()
         {
-            Vector2 currentSawPosition = transform.position;
+            Vector2 currentSawPosition;
+
+            if (!running)
+            {
+                currentSawPosition = transform.position;
+            }
+            else
+            {
+                currentSawPosition = initialPosition;
+            }
+
             Vector2 positionAccumulative = Vector2.zero;
 
             for (int i = 0; i < routeDirection.Length; i++)
