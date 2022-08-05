@@ -1,20 +1,24 @@
 using UnityEngine.Audio;
 using UnityEngine;
 
-[System.Serializable]
-public class Sound
+namespace NGarden.Audio
 {
-    public string name; 
-    public AudioClip clip;
+    [System.Serializable]
+    public class Sound
+    {
+        public string name;
+        public AudioClip clip;
 
-    [Range(0f, 1f)]
-    public float volume;
+        [Range(0f, 1f)]
+        public float volume;
 
-    [Range(.1f, 3f)]
-    public float pitch;
+        [Range(.1f, 3f)]
+        public float pitch;
 
-    public bool isMusic;
+        public bool isMusic;
 
-    [HideInInspector]
-    public AudioSource source;
+        [HideInInspector]
+        public AudioSource source;
+    }
+
 }

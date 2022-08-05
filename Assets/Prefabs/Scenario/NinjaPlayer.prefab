@@ -111,7 +111,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1893281257
-  m_SortingLayer: 1
+  m_SortingLayer: 3
   m_SortingOrder: 10
   m_Sprite: {fileID: -1225666603, guid: 7b74cca508ba7ce49b071f4193e336b2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -233,7 +233,7 @@ MonoBehaviour:
   wallClimbJumpHorizontalForce: 20
   wallClimbJumpHorizontalDuration: 0.1
   distanceFromFoot: 0.4
-  distanceFromFace: 0.1
+  distanceFromFace: 0.2
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -258,6 +258,8 @@ MonoBehaviour:
   spawnFrequence: 0.02
   ghostDuration: 0.1
   ghostsInitialAmount: 5
+  walkSFXDelay: 0.5
+  wallClimbSFXDelay: 0.5
 --- !u!114 &5397929359019935551
 MonoBehaviour:
   m_ObjectHideFlags: 0

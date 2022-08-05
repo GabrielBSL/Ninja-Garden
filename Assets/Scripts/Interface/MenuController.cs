@@ -1,7 +1,9 @@
+using NGarden.Audio;
 using NGarden.Main;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace NGarden.Interface
 {
@@ -36,6 +38,9 @@ namespace NGarden.Interface
         [Header("Canvas")]
         [SerializeField] private GameObject windowCanvas;
 
+        [Header("Volumes")]
+        [SerializeField] private Slider sfxVolumeSlider;
+        [SerializeField] private Slider musicVolumeSlider;
 
         private void Awake()
         {
@@ -45,6 +50,15 @@ namespace NGarden.Interface
             {
                 Destroy(gameController.gameObject);
             }
+
+            if (!PlayerPrefs.HasKey("sfx_volume"))
+            {
+                PlayerPrefs.SetFloat("sfx_volume", 1);
+                PlayerPrefs.SetFloat("music_volume", 1);
+            }
+
+            sfxVolumeSlider.value = PlayerPrefs.GetFloat("sfx_volume");
+            musicVolumeSlider.value = PlayerPrefs.GetFloat("music_volume");
         }
 
         private void Start()
@@ -96,6 +110,7 @@ namespace NGarden.Interface
 
         public void StartGameplay()
         {
+            AudioManager.instance.PlaySFX("UIButtonClick");
             buttonsCanvasGroup.interactable = false;
             StartCoroutine(GameplaySceneLoadSequence());
         }
@@ -128,6 +143,17 @@ namespace NGarden.Interface
         public void QuitGame()
         {
             Application.Quit();
+        }
+
+        public void GetSFXNewVolume(float volume)
+        {
+            AudioManager.instance.SetSFXVolume(volume);
+        }
+
+        public void GetMusicNewVolume(float volume)
+        {
+
+            AudioManager.instance.SetMusicVolume(volume);
         }
     }
 }

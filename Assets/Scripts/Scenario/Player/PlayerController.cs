@@ -1,3 +1,4 @@
+using NGarden.Audio;
 using NGarden.Main;
 using System;
 using System.Collections;
@@ -165,6 +166,7 @@ namespace NGarden.Scenario.Player
         {
             //Reseta e trava a movimentação do jogador para dar lugar ao evento de ataque
             LockPlayer();
+            AudioManager.instance.PlaySFX("PlayerAttack");
             playerAnimation.PlayIndependAnimation("Ninja_Attack");
             yield break;
         }
@@ -178,6 +180,7 @@ namespace NGarden.Scenario.Player
         public void InterpretHealthLost(float healthRatio, float lockStateTime, float blinkingStateTime)
         {
             onPlayerHit?.Invoke(healthRatio);
+            AudioManager.instance.PlaySFX("PlayerDamage");
             playerAnimation.PlayIndependAnimation("Ninja_Hurt");
             playerAnimation.StartBlinkSprite(blinkingStateTime);
 
@@ -200,6 +203,8 @@ namespace NGarden.Scenario.Player
         {
             LockPlayer();
             yield return new WaitForSeconds(duration);
+
+            AudioManager.instance.PlaySFX("PlayerDeath");
             playerAnimation.InstantiateDeathParticleEffect();
             gameObject.SetActive(false);
         }

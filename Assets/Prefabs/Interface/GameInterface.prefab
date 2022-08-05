@@ -629,7 +629,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 64.4
+  m_fontSize: 64.45
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1872,6 +1872,8 @@ MonoBehaviour:
   gameoverPanel: {fileID: 7889502552388959521}
   victoryPanel: {fileID: 8226186065420481838}
   gameoverPanelDelay: 1.5
+  sfxVolumeSlider: {fileID: 7889502552647587593}
+  musicVolumeSlider: {fileID: 7889502552390724565}
 --- !u!1 &7889502551177064201
 GameObject:
   m_ObjectHideFlags: 0
@@ -5421,7 +5423,19 @@ MonoBehaviour:
   m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7889502551114280106}
+        m_TargetAssemblyTypeName: NGarden.Interface.GameInterface, Assembly-CSharp
+        m_MethodName: GetMusicNewVolume
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7889502552414109872
 GameObject:
   m_ObjectHideFlags: 0
@@ -6580,7 +6594,19 @@ MonoBehaviour:
   m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7889502551114280106}
+        m_TargetAssemblyTypeName: NGarden.Interface.GameInterface, Assembly-CSharp
+        m_MethodName: GetSFXNewVolume
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7889502552655676429
 GameObject:
   m_ObjectHideFlags: 0

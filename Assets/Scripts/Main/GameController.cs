@@ -1,3 +1,4 @@
+using NGarden.Audio;
 using NGarden.Interface;
 using System;
 using UnityEngine;
@@ -32,7 +33,7 @@ namespace NGarden.Main
             SceneManager.sceneLoaded += SetVariablesOnNewScene;
         }
 
-        private void EnableActionSubscriptions()
+        private void EnableActionSubscriptionsAndMusic()
         {
             gameInterface = FindObjectOfType<GameInterface>();
 
@@ -47,6 +48,8 @@ namespace NGarden.Main
 
             gameInterface.onPauseResume += PauseResume;
             gameInterface.onLoadLevel += LoadSceneByIndex;
+
+            AudioManager.instance.PlayMusic("GameplayMusic");
         }
 
         private void DisableActionSubscriptions()
@@ -124,7 +127,7 @@ namespace NGarden.Main
 
         private void SetVariablesOnNewScene(Scene scene, LoadSceneMode loadSceneMode)
         {
-            EnableActionSubscriptions();
+            EnableActionSubscriptionsAndMusic();
             onPointsUpdate?.Invoke(CurrentPonts);
         }
     }

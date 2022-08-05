@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8409374849551204845
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8409374849551204851}
+  - component: {fileID: 8409374849551204850}
+  m_Layer: 0
+  m_Name: Sound Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8409374849551204851
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8409374849551204845}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8409374849551204850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8409374849551204845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcf355a67183735438c3e1fbbfc352ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sounds:
+  - name: MenuMusic
+    clip: {fileID: 8300000, guid: c0c308674bc2fc54ebb2584e9251165d, type: 3}
+    volume: 0.49
+    pitch: 1.55
+    isMusic: 1
+    source: {fileID: 0}
+  - name: GameplayMusic
+    clip: {fileID: 8300000, guid: a148cbf02daa4a64da93c064d293b73c, type: 3}
+    volume: 0.286
+    pitch: 1.55
+    isMusic: 1
+    source: {fileID: 0}
+  - name: UIButtonClick
+    clip: {fileID: 8300000, guid: bb598fb1662a6f042beca8c9e66ed03d, type: 3}
+    volume: 0.49
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}
+  - name: Jump
+    clip: {fileID: 8300000, guid: 760b02efbc7752649bd32d87b551240c, type: 3}
+    volume: 0.49
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}
+  - name: Dash
+    clip: {fileID: 8300000, guid: b1a0583269120b8499228e1c7fb40f51, type: 3}
+    volume: 0.793
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}
+  - name: PlayerWalk
+    clip: {fileID: 8300000, guid: 81652031b64c342cc8dbc59c138d77c5, type: 3}
+    volume: 0.16
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}
+  - name: PlayerWallClimb
+    clip: {fileID: 8300000, guid: 6e8772b49f34d402a90016ed445d8a2f, type: 3}
+    volume: 0.49
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}
+  - name: PlayerDamage
+    clip: {fileID: 8300000, guid: b9eff218e132a4e76be78840eca96fb2, type: 3}
+    volume: 0.49
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}
+  - name: PlayerDeath
+    clip: {fileID: 8300000, guid: 35fbad8cdde724f11ba6481f1e64af71, type: 3}
+    volume: 0.49
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}
+  - name: PlayerAttack
+    clip: {fileID: 8300000, guid: fe0b1f9aeb45b41b089175aeeabd5d95, type: 3}
+    volume: 0.49
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}
+  - name: EnemyHit
+    clip: {fileID: 8300000, guid: 7bef0064f8567430cac22499c6b93d4f, type: 3}
+    volume: 0.49
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}
+  - name: Collectable
+    clip: {fileID: 8300000, guid: 29bde6326b4c34ad8a12da475f79b50a, type: 3}
+    volume: 0.49
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}
+  - name: Trampoline
+    clip: {fileID: 8300000, guid: 2c5292ba5cf254919a6b9e2b18e04f49, type: 3}
+    volume: 0.49
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}
+  - name: Fan
+    clip: {fileID: 8300000, guid: e2066f0756fb0584abbe3b4f56cbdff6, type: 3}
+    volume: 0.49
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}
+  - name: Lose
+    clip: {fileID: 8300000, guid: 8a21d47d80236c54db034f1e4769f689, type: 3}
+    volume: 0.49
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}
+  - name: Win
+    clip: {fileID: 8300000, guid: 7eb4e1cbb51f74e4997cbadcf9b466a6, type: 3}
+    volume: 0.257
+    pitch: 1.55
+    isMusic: 0
+    source: {fileID: 0}

@@ -1,3 +1,4 @@
+using NGarden.Audio;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -26,9 +27,25 @@ namespace NGarden.Interface
         [Header("Timers")]
         [SerializeField] private float gameoverPanelDelay;
 
+        [Header("Volumes")]
+        [SerializeField] private Slider sfxVolumeSlider;
+        [SerializeField] private Slider musicVolumeSlider;
+
         public event Action<bool> onPauseResume;
         public event Action<int> onLoadLevel;
         private List<UIElementEffector> effectorPanels = new List<UIElementEffector>();
+
+        private void Awake()
+        {
+            if (!PlayerPrefs.HasKey("sfx_volume"))
+            {
+                PlayerPrefs.SetFloat("sfx_volume", 1);
+                PlayerPrefs.SetFloat("music_volume", 1);
+            }
+
+            sfxVolumeSlider.value = PlayerPrefs.GetFloat("sfx_volume");
+            musicVolumeSlider.value = PlayerPrefs.GetFloat("music_volume");
+        }
 
         public void UpdatePointsText(int valueToDisplay)
         {
@@ -59,6 +76,7 @@ namespace NGarden.Interface
                 return;
             }
 
+            AudioManager.instance.PlaySFX("UIButtonClick");
             pauseCanvas.SetActive(true);
             panelEffector.gameObject.SetActive(true);
             StartCoroutine(panelEffector.ActivatePanel());
@@ -73,6 +91,7 @@ namespace NGarden.Interface
                 return;
             }
 
+            AudioManager.instance.PlaySFX("UIButtonClick");
             StartCoroutine(WaitPanelAnimationToResume(panelEffector));
         }
 
@@ -80,30 +99,35 @@ namespace NGarden.Interface
         {
             yield return new WaitForSeconds(gameoverPanelDelay);
 
+            AudioManager.instance.PlaySFX("Lose");
             pauseCanvas.SetActive(true);
-            ActivatePanel(gameoverPanel);
+            ActivatePanelNoSfx(gameoverPanel);
         }
 
         public void OpenLevelCompletePanel()
         {
+            AudioManager.instance.PlaySFX("Win");
             pauseCanvas.SetActive(true);
-            ActivatePanel(victoryPanel);
+            ActivatePanelNoSfx(victoryPanel);
         }
 
         public void ReloadLevel()
         {
+            AudioManager.instance.PlaySFX("UIButtonClick");
             effectorPanels[effectorPanels.Count - 1].ElementCanvasGroup.interactable = false;
             StartCoroutine(TransitionSequence(0));
         }
 
         public void GoToNextLevel()
         {
+            AudioManager.instance.PlaySFX("UIButtonClick");
             effectorPanels[effectorPanels.Count - 1].ElementCanvasGroup.interactable = false;
             StartCoroutine(TransitionSequence(1));
         }
 
         public void GoBackToMainMenu()
         {
+            AudioManager.instance.PlaySFX("UIButtonClick");
             effectorPanels[effectorPanels.Count - 1].ElementCanvasGroup.interactable = false;
             StartCoroutine(TransitionSequence(2));
         }
@@ -123,7 +147,7 @@ namespace NGarden.Interface
             onPauseResume?.Invoke(false);
         }
 
-        public void ActivatePanel(UIElementEffector panelEffector)
+        public void ActivatePanelNoSfx(UIElementEffector panelEffector)
         {
             panelEffector.gameObject.SetActive(true);
             StartCoroutine(panelEffector.ActivatePanel());
@@ -135,8 +159,23 @@ namespace NGarden.Interface
             effectorPanels.Add(panelEffector);
         }
 
+        public void ActivatePanel(UIElementEffector panelEffector)
+        {
+            panelEffector.gameObject.SetActive(true);
+            StartCoroutine(panelEffector.ActivatePanel());
+
+            AudioManager.instance.PlaySFX("UIButtonClick");
+
+            if (effectorPanels.Count > 0)
+            {
+                effectorPanels[effectorPanels.Count - 1].ElementCanvasGroup.interactable = false;
+            }
+            effectorPanels.Add(panelEffector);
+        }
+
         public void DeactivatePanel(UIElementEffector panelEffector)
         {
+            AudioManager.instance.PlaySFX("UIButtonClick");
             StartCoroutine(WaitPanelAnimation(panelEffector));
             effectorPanels.Remove(panelEffector);
         }
@@ -147,6 +186,17 @@ namespace NGarden.Interface
 
             panelEffector.gameObject.SetActive(false);
             effectorPanels[effectorPanels.Count - 1].ElementCanvasGroup.interactable = true;
+        }
+
+        public void GetSFXNewVolume(float volume)
+        {
+            AudioManager.instance.SetSFXVolume(volume);
+        }
+
+        public void GetMusicNewVolume(float volume)
+        {
+
+            AudioManager.instance.SetMusicVolume(volume);
         }
     }
 }

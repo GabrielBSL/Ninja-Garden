@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using NGarden.Audio;
 using NGarden.Utils;
 using UnityEngine;
 
@@ -401,6 +402,7 @@ namespace NGarden.Scenario.Player
         {
             //Reseta o booleano do coyote time do abismo
             onGoingOffGround.condition = false;
+            AudioManager.instance.PlaySFX("Trampoline");
             float timePassed = 0;
 
             if (onWallClimb.condition)
@@ -430,6 +432,7 @@ namespace NGarden.Scenario.Player
         {
             StartCoroutine(SetOnDashDelay(dashTime + dashWaitingTime));
             controller.ActivateDashEffect(dashTime + dashWaitingTime, dashTime);
+            AudioManager.instance.PlaySFX("Dash");
 
             //Seta a direção do dash
             onDash.condition = true;

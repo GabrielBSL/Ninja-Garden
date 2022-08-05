@@ -1,6 +1,5 @@
+using NGarden.Audio;
 using NGarden.Main;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace NGarden.Scenario.Props
@@ -17,6 +16,7 @@ namespace NGarden.Scenario.Props
             }
 
             GameController.Instance.UpdatePoints(points);
+            AudioManager.instance.PlaySFX("Collectable");
             Destroy(gameObject);
         }
     }
