@@ -258,8 +258,8 @@ MonoBehaviour:
   spawnFrequence: 0.02
   ghostDuration: 0.1
   ghostsInitialAmount: 5
-  walkSFXDelay: 0.5
-  wallClimbSFXDelay: 0.5
+  walkSFXDelay: 0.3
+  wallClimbSFXDelay: 0.3
 --- !u!114 &5397929359019935551
 MonoBehaviour:
   m_ObjectHideFlags: 0
