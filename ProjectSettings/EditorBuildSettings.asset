@@ -9,8 +9,20 @@ EditorBuildSettings:
     path: Assets/Scenes/GameScenes/MainMenu.unity
     guid: 03e111125a3e83e45bf55ae26750cabb
   - enabled: 1
-    path: Assets/Scenes/TestScenes/TestStage.unity
-    guid: 432aed0f9c299cf42a44432510059554
+    path: Assets/Scenes/GameScenes/Level1.unity
+    guid: 291efa01361867743919b7413befce06
+  - enabled: 1
+    path: Assets/Scenes/GameScenes/Level2.unity
+    guid: adb92cbeff3fe2a4986a475d18fc35a6
+  - enabled: 1
+    path: Assets/Scenes/GameScenes/Level3.unity
+    guid: 32113cb4a24fc3d44b7f6903195bb229
+  - enabled: 1
+    path: Assets/Scenes/GameScenes/Level4.unity
+    guid: 8ac1f8006a6f52f44853541ea4aa81c5
+  - enabled: 1
+    path: Assets/Scenes/GameScenes/Level5.unity
+    guid: 14da6d37f476b8741bc170620a5d828b
   - enabled: 1
     path: Assets/Scenes/GameScenes/Victory.unity
     guid: 7766e8d8008097c4dae0ff3256579c21
