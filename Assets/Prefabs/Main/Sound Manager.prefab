@@ -77,13 +77,13 @@ MonoBehaviour:
     source: {fileID: 0}
   - name: PlayerWalk
     clip: {fileID: 8300000, guid: 81652031b64c342cc8dbc59c138d77c5, type: 3}
-    volume: 0.16
+    volume: 0.224
     pitch: 1.55
     isMusic: 0
     source: {fileID: 0}
   - name: PlayerWallClimb
     clip: {fileID: 8300000, guid: 6e8772b49f34d402a90016ed445d8a2f, type: 3}
-    volume: 0.49
+    volume: 0.198
     pitch: 1.55
     isMusic: 0
     source: {fileID: 0}
