@@ -50,6 +50,7 @@ namespace NGarden.Interface
         private void Start()
         {
             StartCoroutine(IntroductionSequence());
+            AudioManager.instance.PlayMusic("MenuMusic");
         }
 
         private IEnumerator IntroductionSequence()
@@ -103,11 +104,13 @@ namespace NGarden.Interface
         {
             windowCanvas.SetActive(true);
             StartCoroutine(uIElement.ActivatePanel());
+            AudioManager.instance.PlaySFX("UIButtonClick");
         }
 
         public void DeactivatePanel(UIElementEffector uIElement)
         {
             StartCoroutine(WaitPanelAnimation(uIElement));
+            AudioManager.instance.PlaySFX("UIButtonClick");
         }
 
         private IEnumerator WaitPanelAnimation(UIElementEffector uIElement)
