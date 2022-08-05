@@ -3,6 +3,7 @@ using UnityEngine;
 using TMPro;
 using NGarden.Main;
 using UnityEngine.SceneManagement;
+using NGarden.Audio;
 
 namespace NGarden.Interface
 {
@@ -33,8 +34,14 @@ namespace NGarden.Interface
             pointsText.text = "Your points: " + finalPoints.ToString();
         }
 
+        private void Start()
+        {
+            AudioManager.instance.PlayMusic("MenuMusic");
+        }
+
         public void ReturnToMenu()
         {
+            AudioManager.instance.PlaySFX("UIButtonClick");
             StartCoroutine(WaitAnimationToReturnToMenu());
         }
 

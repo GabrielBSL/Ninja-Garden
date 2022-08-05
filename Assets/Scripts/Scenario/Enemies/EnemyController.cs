@@ -1,3 +1,4 @@
+using NGarden.Audio;
 using NGarden.Main;
 using System;
 using UnityEngine;
@@ -74,6 +75,7 @@ namespace NGarden.Scenario.Enemies
         {
             TryGetComponent(out rigidbody2D);
             TryGetComponent(out boxCollider2D);
+            TryGetComponent(out circleCollider2D);
             TryGetComponent(out animator);
             TryGetComponent(out enemyMovement);
             TryGetComponent(out enemyAttack);
@@ -96,6 +98,7 @@ namespace NGarden.Scenario.Enemies
 
         public void NotifyDamageReceived(bool isDead)
         {
+            AudioManager.instance.PlaySFX("EnemyHit");
             enemyAnimation.Blink();
             LockEnemy();
 

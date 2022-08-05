@@ -85,6 +85,7 @@ GameObject:
   - component: {fileID: 8038565033715441017}
   - component: {fileID: 8038565033715441021}
   - component: {fileID: 8038565033715441022}
+  - component: {fileID: 8191093184140643060}
   m_Layer: 0
   m_Name: Fan
   m_TagString: Untagged
@@ -226,3 +227,15 @@ AreaEffector2D:
   m_ForceTarget: 0
   m_Drag: 0
   m_AngularDrag: 0
+--- !u!114 &8191093184140643060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8038565033715441012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 786b012c8e8dbec4094df62888941dd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

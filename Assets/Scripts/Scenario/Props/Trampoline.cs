@@ -1,3 +1,4 @@
+using NGarden.Audio;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -30,6 +31,7 @@ namespace NGarden.Scenario.Props
             }
 
             animator.Play("Trampoline_Activation");
+            AudioManager.instance.PlaySFX("Trampoline");
             playerRigidbody.velocity = new Vector2(playerRigidbody.velocity.x, 0);
             playerRigidbody.AddForce(Vector2.up * trampolineForce, ForceMode2D.Impulse);
         }

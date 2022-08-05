@@ -3,86 +3,114 @@ using System;
 using UnityEngine;
 using System.Collections.Generic;
 
-public class AudioManager : MonoBehaviour
+namespace NGarden.Audio
 {
-    public static AudioManager instance;
-
-    public Sound[] sounds;
-
-    private Dictionary<string, Sound> sfxs = new Dictionary<string, Sound>();
-    private Dictionary<string, Sound> musics = new Dictionary<string, Sound>();
-
-    private string m_CurrentMusic = "-empty-";
-
-    private void Awake()
+    public class AudioManager : MonoBehaviour
     {
-        if (instance != null)
-        {
-            Destroy(gameObject);
-            return;
-        }
+        public static AudioManager instance;
 
-        instance = this;
-        DontDestroyOnLoad(gameObject);
+        public Sound[] sounds;
 
-        foreach (Sound s in sounds)
+        private Dictionary<string, Sound> sfxs = new Dictionary<string, Sound>();
+        private Dictionary<string, Sound> musics = new Dictionary<string, Sound>();
+
+        private string m_CurrentMusic = "-empty-";
+
+        private void Awake()
         {
-            if (s.isMusic)
+            if (instance != null)
             {
-                AddToDictionary(s, musics,true);
-                continue;
+                Destroy(gameObject);
+                return;
             }
 
-            AddToDictionary(s, sfxs);
-        }
-    }
+            instance = this;
+            DontDestroyOnLoad(gameObject);
 
-    public void PlaySFX(string name)
-    {
-        if (!sfxs.ContainsKey(name))
-        {
-            Debug.LogWarning("Efeito sonoro de nome '" + name + "' n�o encontrado");
-            return;
-        }
+            foreach (Sound s in sounds)
+            {
+                if (s.isMusic)
+                {
+                    AddToDictionary(s, musics, true);
+                    continue;
+                }
 
-        sfxs[name].source.Play();
-    }
-
-    public void PlayMusic(string name)
-    {
-        if (m_CurrentMusic.Equals(name))
-        {
-            Debug.LogWarning("M�sica '" + name + "' j� est� tocando");
-            return;
+                AddToDictionary(s, sfxs);
+            }
         }
 
-        if (!musics.ContainsKey(name))
+        public void PlaySFX(string name, bool continuous = false)
         {
-            Debug.LogWarning("M�sica de nome '" + name + "' n�o encontrado");
-            return;
+            if (!sfxs.ContainsKey(name))
+            {
+                Debug.LogWarning("Efeito sonoro de nome '" + name + "' n�o encontrado");
+                return;
+            }
+
+            if (!continuous)
+            {
+                sfxs[name].source.Stop();
+            }
+
+            sfxs[name].source.Play();
         }
 
-        if (m_CurrentMusic.Equals("-empty-"))
+        public void PlayMusic(string name)
         {
+            if (m_CurrentMusic.Equals(name))
+            {
+                Debug.LogWarning("M�sica '" + name + "' j� est� tocando");
+                return;
+            }
+
+            if (!musics.ContainsKey(name))
+            {
+                Debug.LogWarning("M�sica de nome '" + name + "' n�o encontrado");
+                return;
+            }
+
+            if (m_CurrentMusic.Equals("-empty-"))
+            {
+                m_CurrentMusic = name;
+            }
+
+            musics[m_CurrentMusic].source.Stop();
+            musics[name].source.Play();
+
             m_CurrentMusic = name;
         }
 
-        musics[m_CurrentMusic].source.Stop();
-        musics[name].source.Play();
+        private void AddToDictionary(Sound newSound, Dictionary<string, Sound> audioDictionary, bool loop = false)
+        {
+            newSound.source = gameObject.AddComponent<AudioSource>();
+            newSound.source.clip = newSound.clip;
 
-        m_CurrentMusic = name;
-    }
+            newSound.source.volume = newSound.volume * (loop ? PlayerPrefs.GetFloat("music_volume") : PlayerPrefs.GetFloat("sfx_volume"));
+            newSound.source.pitch = newSound.pitch;
 
-    private void AddToDictionary(Sound newSound, Dictionary<string, Sound> audioDictionary, bool loop = false)
-    {
-        newSound.source = gameObject.AddComponent<AudioSource>();
-        newSound.source.clip = newSound.clip;
+            newSound.source.loop = loop;
 
-        newSound.source.volume = newSound.volume;
-        newSound.source.pitch = newSound.pitch;
+            audioDictionary[newSound.name] = newSound;
+        }
 
-        newSound.source.loop = loop;
+        public void SetSFXVolume(float newVolume)
+        {
+            PlayerPrefs.SetFloat("sfx_volume", newVolume);
 
-        audioDictionary[newSound.name] = newSound;
+            foreach (var sfx in sfxs)
+            {
+                sfx.Value.source.volume = sfx.Value.volume * newVolume;
+            }
+        }
+
+        public void SetMusicVolume(float newVolume)
+        {
+            PlayerPrefs.SetFloat("music_volume", newVolume);
+
+            foreach (var music in musics)
+            {
+                music.Value.source.volume = music.Value.volume * newVolume;
+            }
+        }
     }
 }

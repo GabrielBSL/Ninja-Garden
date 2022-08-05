@@ -1,3 +1,4 @@
+using NGarden.Audio;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -20,15 +21,29 @@ namespace NGarden.Scenario.Player
         [SerializeField] private float ghostDuration;
         [SerializeField] private int ghostsInitialAmount;
 
+        [Header("SFX")]
+        [SerializeField] private float walkSFXDelay = .5f;
+        [SerializeField] private float wallClimbSFXDelay = .5f;
+
         private SpriteRenderer spriteRenderer;
 
         private bool isRight = true;
+        private bool canPlayCycleSound;
 
-        private Coroutine currentAnimationCycle;
-        private IEnumerator currentIenumerator;
+        private Coroutine currentAnimationCoroutine;
+        private Coroutine sfxCycle;
 
         private Queue<GameObject> dashGhosts = new Queue<GameObject>();
         private Dictionary<GameObject, SpriteRenderer> ghostsSpriteRenderer = new Dictionary<GameObject, SpriteRenderer>();
+
+        private enum AnimationCycle
+        {
+            walking,
+            wallClimbing,
+            none
+        }
+
+        private AnimationCycle currentAnimationCycle;
 
         private void Awake()
         {
@@ -47,7 +62,7 @@ namespace NGarden.Scenario.Player
 
         private void Start()
         {
-            currentAnimationCycle = StartCoroutine(CommonAnimationCycle());
+            currentAnimationCoroutine = StartCoroutine(CommonAnimationCycle());
         }
 
         private void FixedUpdate()
@@ -72,26 +87,30 @@ namespace NGarden.Scenario.Player
 
         public void SetCommonAnimationCycle()
         {
-            if(currentIenumerator == CommonAnimationCycle())
+            if(currentAnimationCycle == AnimationCycle.walking)
             {
                 return;
             }
 
-            StopCoroutine(currentAnimationCycle);
-            currentAnimationCycle = StartCoroutine(CommonAnimationCycle());
-            currentIenumerator = CommonAnimationCycle();
+            StopCoroutine(currentAnimationCoroutine);
+            StopCoroutine(sfxCycle);
+
+            currentAnimationCoroutine = StartCoroutine(CommonAnimationCycle());
+            currentAnimationCycle = AnimationCycle.walking;
         }
 
         public void SetWallClimbingAnimationCycle()
         {
-            if (currentIenumerator == WallClimbingAnimationCycle())
+            if (currentAnimationCycle == AnimationCycle.wallClimbing)
             {
                 return;
             }
 
-            StopCoroutine(currentAnimationCycle);
-            currentAnimationCycle = StartCoroutine(WallClimbingAnimationCycle());
-            currentIenumerator = WallClimbingAnimationCycle();
+            StopCoroutine(currentAnimationCoroutine);
+            StopCoroutine(sfxCycle);
+
+            currentAnimationCoroutine = StartCoroutine(WallClimbingAnimationCycle());
+            currentAnimationCycle = AnimationCycle.wallClimbing;
         }
 
 
@@ -102,9 +121,12 @@ namespace NGarden.Scenario.Player
         //Verifica a velocidade horizontal e vertical para determinar animações como idle, run, jump e fall
         private IEnumerator CommonAnimationCycle()
         {
+            sfxCycle = StartCoroutine(AnimationCycleSound("PlayerWalk", walkSFXDelay));
+
             while (true)
             {
                 yield return null;
+                canPlayCycleSound = false;
 
                 if (Mathf.Abs(controller.Rigidbody2D.velocity.y) > .1f)
                 {
@@ -121,6 +143,7 @@ namespace NGarden.Scenario.Player
                 if (Mathf.Abs(controller.Rigidbody2D.velocity.x) > .1f)
                 {
                     controller.Animator.Play("Ninja_Run");
+                    canPlayCycleSound = true;
                     continue;
                 }
 
@@ -131,15 +154,19 @@ namespace NGarden.Scenario.Player
         //Verifica a velocidade vertical para determinar a velocidade da animação
         private IEnumerator WallClimbingAnimationCycle()
         {
+            sfxCycle = StartCoroutine(AnimationCycleSound("PlayerWallClimb", wallClimbSFXDelay));
+
             while (true)
             {
                 yield return null;
+                canPlayCycleSound = false;
 
                 controller.Animator.Play("Ninja_Climb");
 
                 if (Mathf.Abs(controller.Rigidbody2D.velocity.y) > .1f)
                 {
                     controller.Animator.SetFloat("AnimVelocity", controller.Rigidbody2D.velocity.y > .1f ? 1 : -1);
+                    canPlayCycleSound = true;
                     continue;
                 }
 
@@ -147,9 +174,27 @@ namespace NGarden.Scenario.Player
             }
         }
 
+        private IEnumerator AnimationCycleSound(string sfxName, float delay)
+        {
+            while (true)
+            {
+                if (!canPlayCycleSound)
+                {
+                    yield return null;
+                    continue;
+                }
+
+                AudioManager.instance.PlaySFX(sfxName);
+                yield return new WaitForSeconds(delay);
+            }
+        }
+
         public void PlayIndependAnimation(string animationName)
         {
-            StopCoroutine(currentAnimationCycle);
+            StopCoroutine(currentAnimationCoroutine);
+            StopCoroutine(sfxCycle);
+            currentAnimationCycle = AnimationCycle.none;
+
             controller.Animator.Play(animationName);
         }
 
