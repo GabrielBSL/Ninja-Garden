@@ -7,6 +7,7 @@ namespace NGarden.Scenario.Props
     public class GamePoints : MonoBehaviour
     {
         [SerializeField] private int points;
+        [SerializeField] private GameObject particleEffect;
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
@@ -17,6 +18,11 @@ namespace NGarden.Scenario.Props
 
             GameController.Instance.UpdatePoints(points);
             AudioManager.instance.PlaySFX("Collectable");
+
+            if (particleEffect)
+            {
+                Instantiate(particleEffect, transform.position, Quaternion.identity);
+            }
             Destroy(gameObject);
         }
     }

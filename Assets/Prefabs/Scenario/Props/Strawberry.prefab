@@ -146,3 +146,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   points: 100
+  particleEffect: {fileID: 6412818190794542740, guid: e89ca57cb0806b04a9d64b515bf2ea35, type: 3}
