@@ -233,7 +233,7 @@ MonoBehaviour:
   wallClimbJumpHorizontalForce: 20
   wallClimbJumpHorizontalDuration: 0.1
   distanceFromFoot: 0.4
-  distanceFromFace: 0.2
+  distanceFromFace: -0.08
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
