@@ -73,12 +73,12 @@ namespace NGarden.Scenario.Player
         //Verifica a direção por onde o jogador está se movento e gira o personagem para tal direção
         private void RotateObject()
         {
-            if (controller.Rigidbody2D.velocity.x > .1f && !isRight)
+            if (controller.MovementBuffer.x > .1f && !isRight)
             {
                 isRight = true;
                 transform.eulerAngles = Vector3.zero;
             }
-            else if(controller.Rigidbody2D.velocity.x < -.1f && isRight)
+            else if(controller.MovementBuffer.x < -.1f && isRight)
             {
                 isRight = false;
                 transform.eulerAngles = new Vector3(0,180, 0);
@@ -128,7 +128,7 @@ namespace NGarden.Scenario.Player
                 yield return null;
                 canPlayCycleSound = false;
 
-                if (Mathf.Abs(controller.Rigidbody2D.velocity.y) > .1f)
+                if (!controller.PlayerMovement.onGround.condition)
                 {
                     if (controller.Rigidbody2D.velocity.y > .1f)
                     {

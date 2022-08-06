@@ -76,7 +76,7 @@ namespace NGarden.Scenario.Player
 
         #endregion
 
-        private Vector2 movementBuffer;
+        public Vector2 MovementBuffer { get; private set; }
 
         private void Awake()
         {
@@ -127,14 +127,14 @@ namespace NGarden.Scenario.Player
 
         private void BufferMovementInput(Vector2 direction)
         {
-            Vector2 directionalValues = new Vector2(Mathf.Abs(direction.x) > horizontalInputDeadZone ? direction.x : 0, 
-                                                    Mathf.Abs(direction.y) > verticalInputDeadZone ? direction.y : 0);
-            movementBuffer = directionalValues;
+            Vector2 directionalValues = new Vector2(Mathf.Abs(direction.x) > horizontalInputDeadZone ? (direction.x > 0 ? 1 : -1) : 0, 
+                                                    Mathf.Abs(direction.y) > verticalInputDeadZone ? (direction.y > 0 ? 1 : -1) : 0);
+            MovementBuffer = directionalValues;
         }
 
         private void Update()
         {
-            ReceiveInput(NotifyHorizontalInput(movementBuffer));
+            ReceiveInput(NotifyHorizontalInput(MovementBuffer));
         }
 
         private void ReceiveInput(IEnumerator inputAction)

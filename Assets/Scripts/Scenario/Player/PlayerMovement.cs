@@ -50,7 +50,7 @@ namespace NGarden.Scenario.Player
         [SerializeField] private float noGroundJumpTime;
         [SerializeField] private float reachingGroundJumpTime;
 
-        private class Condition
+        public class Condition
         {
             public bool condition;
         }
@@ -60,13 +60,13 @@ namespace NGarden.Scenario.Player
             public bool isNegative;
         }
         
-        private Condition onGround = new Condition();
-        private Condition onGoingOffGround = new Condition();
-        private Condition jumpHolded = new Condition();
-        private Condition onWallClimb = new Condition();
-        private Condition onDash = new Condition();
-        private Condition onDashDelay = new Condition();
-        private Condition onCanWalk = new Condition();
+        public Condition onGround { get; private set; } = new Condition();
+        public Condition onGoingOffGround { get; private set; } = new Condition();
+        public Condition jumpHolded { get; private set; } = new Condition();
+        public Condition onWallClimb { get; private set; } = new Condition();
+        public Condition onDash { get; private set; } = new Condition();
+        public Condition onDashDelay { get; private set; } = new Condition();
+        public Condition onCanWalk { get; private set; } = new Condition();
 
         private int airJumpCounter;
         private float currentHorizontalDirection;
