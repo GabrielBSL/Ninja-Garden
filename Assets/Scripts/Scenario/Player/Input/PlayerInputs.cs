@@ -235,7 +235,7 @@ namespace NGarden.Scenario.Player
                 {
                     ""name"": """",
                     ""id"": ""edc662f2-919c-4201-8ef4-f024bcca684d"",
-                    ""path"": ""<Gamepad>/leftShoulder"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
