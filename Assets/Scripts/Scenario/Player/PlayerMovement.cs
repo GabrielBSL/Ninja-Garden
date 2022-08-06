@@ -176,17 +176,14 @@ namespace NGarden.Scenario.Player
                 onWallClimb.condition = false;
             }
 
-            else if (!onGround.condition)
+            else if (playerFacingWall && Mathf.Abs(currentHorizontalDirection) > 0)
             {
-                if (playerFacingWall && Mathf.Abs(currentHorizontalDirection) > 0)
-                {
-                    onWallClimb.condition = true;
-                }
-                else if (onWallClimb.condition && !playerFacingWall && (jumpHolded.condition || currentVertialDirection > 0))
-                {
-                    controller.Rigidbody2D.velocity = new Vector2(controller.Rigidbody2D.velocity.x, jumpVelocity);
-                    onWallClimb.condition = false;
-                }
+                onWallClimb.condition = true;
+            }
+            else if (onWallClimb.condition && !playerFacingWall && (jumpHolded.condition || currentVertialDirection > 0))
+            {
+                controller.Rigidbody2D.velocity = new Vector2(controller.Rigidbody2D.velocity.x, jumpVelocity);
+                onWallClimb.condition = false;
             }
 
             //Seta a variavel de animação de escalada do jogador
