@@ -17,6 +17,9 @@ namespace NGarden.Scenario.Player
 
         private PlayerInputs playerInputs;
 
+        [SerializeField] private float horizontalInputDeadZone = .5f;
+        [SerializeField] private float verticalInputDeadZone = .5f;
+
         private bool lockInputs;
 
         private Rigidbody2D rigidbody2D;
@@ -124,7 +127,9 @@ namespace NGarden.Scenario.Player
 
         private void BufferMovementInput(Vector2 direction)
         {
-            movementBuffer = direction;
+            Vector2 directionalValues = new Vector2(Mathf.Abs(direction.x) > horizontalInputDeadZone ? direction.x : 0, 
+                                                    Mathf.Abs(direction.y) > verticalInputDeadZone ? direction.y : 0);
+            movementBuffer = directionalValues;
         }
 
         private void Update()

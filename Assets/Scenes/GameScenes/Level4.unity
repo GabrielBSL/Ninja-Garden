@@ -54231,7 +54231,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2871241783870066446, guid: 9999c33f0552737458ff0ca9eb9c17b2, type: 3}
       propertyPath: distanceFromFace
-      value: 0.2
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 2871241783870066452, guid: 9999c33f0552737458ff0ca9eb9c17b2, type: 3}
       propertyPath: m_Name

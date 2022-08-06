@@ -178,7 +178,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.073575854}
+  m_Offset: {x: 0.0010478497, y: -0.08091104}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -189,7 +189,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.33141947, y: 0.4437889}
+  m_Size: {x: 0.31255674, y: 0.47103357}
   m_EdgeRadius: 0
 --- !u!114 &2871241783870066447
 MonoBehaviour:
@@ -203,6 +203,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fe92a25ff4c1bb469f122f15781ffb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  horizontalInputDeadZone: 0.5
+  verticalInputDeadZone: 0.5
 --- !u!114 &2871241783870066446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,6 +222,7 @@ MonoBehaviour:
   accelerationSpeed: 7
   deaccelerationSpeed: 15
   maxFallingVelocity: 12
+  maxUpwardVelocity: 15
   jumpVelocity: 8
   minHoldTime: 0.05
   maxHoldTime: 0.25
@@ -233,7 +236,7 @@ MonoBehaviour:
   wallClimbJumpHorizontalForce: 20
   wallClimbJumpHorizontalDuration: 0.1
   distanceFromFoot: 0.4
-  distanceFromFace: -0.08
+  distanceFromFace: 0.1
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
