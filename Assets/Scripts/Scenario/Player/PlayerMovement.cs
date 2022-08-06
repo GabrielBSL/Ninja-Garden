@@ -20,7 +20,8 @@ namespace NGarden.Scenario.Player
         [SerializeField] private float accelerationSpeed;
         [SerializeField] private float deaccelerationSpeed;
         [SerializeField] private float maxFallingVelocity;
-        
+        [SerializeField] private float maxUpwardVelocity;
+
         [Header("Jump")]
         [SerializeField] private float jumpVelocity;
         [SerializeField] private float minHoldTime;
@@ -171,22 +172,18 @@ namespace NGarden.Scenario.Player
             var playerFacingWall = DrawingRaycast2D.BoxCast(origin, size, Vector2.right * facingValue, .1f, groundLayer, Color.green, Color.red).collider;
 
             //Verifica se as condições para iniciar o wall climb estão sendo atendidas, resetando a velocidade horizontal caso sim
-            if (!playerFacingWall)
+            if (!playerFacingWall && onWallClimb.condition)
             {
+                if(jumpHolded.condition || currentVertialDirection > .1f || horizontalToVerticalHelper > .1f)
+                {
+                    controller.Rigidbody2D.AddForce(Vector2.up * jumpVelocity / 2, ForceMode2D.Impulse);
+                }
+
                 onWallClimb.condition = false;
             }
-
-            else if (!onGround.condition)
+            else if (playerFacingWall && Mathf.Abs(currentHorizontalDirection) > 0)
             {
-                if (playerFacingWall && Mathf.Abs(currentHorizontalDirection) > 0)
-                {
-                    onWallClimb.condition = true;
-                }
-                else if (onWallClimb.condition && !playerFacingWall && (jumpHolded.condition || currentVertialDirection > 0))
-                {
-                    controller.Rigidbody2D.velocity = new Vector2(controller.Rigidbody2D.velocity.x, jumpVelocity);
-                    onWallClimb.condition = false;
-                }
+                onWallClimb.condition = true;
             }
 
             //Seta a variavel de animação de escalada do jogador
@@ -266,7 +263,7 @@ namespace NGarden.Scenario.Player
                 gravityForceOnFalling;
 
             //Controla a velocidade de queda do jogador para que ele não passe do limite estabelecido
-            controller.Rigidbody2D.velocity = new Vector2(controller.Rigidbody2D.velocity.x, MathF.Max(controller.Rigidbody2D.velocity.y, -maxFallingVelocity));
+            controller.Rigidbody2D.velocity = new Vector2(controller.Rigidbody2D.velocity.x, Mathf.Clamp(controller.Rigidbody2D.velocity.y, -maxFallingVelocity, maxUpwardVelocity));
         }
         
         //---------

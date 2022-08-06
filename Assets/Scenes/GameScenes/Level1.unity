@@ -2312,7 +2312,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 519420028}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.2600994, y: -2.06534, z: -10}
+  m_LocalPosition: {x: -2.2525826, y: -2.06533, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16625,7 +16625,7 @@ MonoBehaviour:
     ModeOverride: 0
     LensShift: {x: 0, y: 0}
     GateFit: 2
-    m_SensorSize: {x: 1.7774193, y: 1}
+    m_SensorSize: {x: 1.7784946, y: 1}
   m_Transitions:
     m_BlendHint: 0
     m_InheritPosition: 0
@@ -44071,29 +44071,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2871241783870066446, guid: 9999c33f0552737458ff0ca9eb9c17b2, type: 3}
-      propertyPath: distanceFromFace
-      value: 0.2
-      objectReference: {fileID: 0}
     - target: {fileID: 2871241783870066452, guid: 9999c33f0552737458ff0ca9eb9c17b2, type: 3}
       propertyPath: m_Name
       value: NinjaPlayer
-      objectReference: {fileID: 0}
-    - target: {fileID: 2871241783870066453, guid: 9999c33f0552737458ff0ca9eb9c17b2, type: 3}
-      propertyPath: m_Size.x
-      value: 0.31255674
-      objectReference: {fileID: 0}
-    - target: {fileID: 2871241783870066453, guid: 9999c33f0552737458ff0ca9eb9c17b2, type: 3}
-      propertyPath: m_Size.y
-      value: 0.47103357
-      objectReference: {fileID: 0}
-    - target: {fileID: 2871241783870066453, guid: 9999c33f0552737458ff0ca9eb9c17b2, type: 3}
-      propertyPath: m_Offset.x
-      value: 0.0010478497
-      objectReference: {fileID: 0}
-    - target: {fileID: 2871241783870066453, guid: 9999c33f0552737458ff0ca9eb9c17b2, type: 3}
-      propertyPath: m_Offset.y
-      value: -0.08091104
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9999c33f0552737458ff0ca9eb9c17b2, type: 3}
